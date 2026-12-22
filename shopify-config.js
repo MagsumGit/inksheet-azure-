@@ -3,7 +3,7 @@ window.INKSHEET_SHOPIFY_CONFIG = {
   storeDomain: "qwi1cx-sx.myshopify.com",
   apiVersion: "2025-01",
   // Paste your Shopify Headless Public Access Token below (safe for client-side use)
-  storefrontPublicToken: ""
+  storefrontPublicToken: "2ba3e6ce07e87743f8e95d78ab80bf28"
 };
 
 /**

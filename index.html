@@ -164,6 +164,7 @@
       color: #0f172a;
     }
   </style>
+  <script src="shopify-config.js"></script>
 </head>
 
 <body class="min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white"
@@ -6366,6 +6367,100 @@
         closeAuthModal();
       }
     });
+  </script>
+
+  <script>
+    (function initShopifyHeadlessBridge() {
+      window.INKSHEET_SHOPIFY_VARIANTS = {};
+
+      function normTitle(str) {
+        return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+
+      async function loadShopifyVariants() {
+        if (typeof fetchShopifyStorefront !== 'function') return;
+        try {
+          const res = await fetchShopifyStorefront(`{
+            products(first: 100) {
+              edges {
+                node {
+                  id
+                  title
+                  handle
+                  variants(first: 1) {
+                    edges {
+                      node { id }
+                    }
+                  }
+                }
+              }
+            }
+          }`);
+          const edges = res?.data?.products?.edges || [];
+          edges.forEach(({ node }) => {
+            const variantId = node?.variants?.edges?.[0]?.node?.id;
+            if (variantId) {
+              window.INKSHEET_SHOPIFY_VARIANTS[normTitle(node.title)] = variantId;
+            }
+          });
+        } catch (err) {
+          console.warn('Shopify Storefront sync skipped:', err.message);
+        }
+      }
+
+      const originalCompleteOrder = window.completeOrderSimulation;
+      window.completeOrderSimulation = async function shopifyCheckoutBridge() {
+        if (typeof cart === 'undefined' || cart.length === 0) {
+          alert('Your cart is empty. Please add a print product before placing an order.');
+          return;
+        }
+        if (typeof fetchShopifyStorefront === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.storefrontPublicToken) {
+          const lines = [];
+          for (const item of cart) {
+            const variantId = window.INKSHEET_SHOPIFY_VARIANTS[normTitle(item.title)];
+            if (variantId) {
+              lines.push({
+                merchandiseId: variantId,
+                quantity: Math.max(1, parseInt(item.qty, 10) || 1),
+                attributes: item.spec ? [{ key: 'Print Spec', value: String(item.spec) }] : []
+              });
+            }
+          }
+          if (lines.length > 0) {
+            try {
+              const gstin = document.getElementById('checkout-gstin')?.value?.trim() || '';
+              const email = document.getElementById('checkout-email')?.value?.trim() || '';
+              const input = {
+                lines,
+                note: gstin ? `GSTIN: ${gstin}` : 'INKSHEET Azure Headless Order'
+              };
+              if (email) input.buyerIdentity = { email };
+              const result = await fetchShopifyStorefront(
+                `mutation CartCreate($input: CartInput!) {
+                  cartCreate(input: $input) {
+                    cart { id checkoutUrl }
+                    userErrors { field message }
+                  }
+                }`,
+                { input }
+              );
+              const checkoutUrl = result?.data?.cartCreate?.cart?.checkoutUrl;
+              if (checkoutUrl) {
+                window.location.href = checkoutUrl;
+                return;
+              }
+            } catch (err) {
+              console.warn('Falling back to local order preview:', err.message);
+            }
+          }
+        }
+        if (typeof originalCompleteOrder === 'function') {
+          originalCompleteOrder();
+        }
+      };
+
+      loadShopifyVariants();
+    })();
   </script>
 
 </body>
