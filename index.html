@@ -795,7 +795,7 @@
 <div id="cat-horizontal-filter-bar" class="border-y border-slate-200 bg-white/80 py-3 mb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 shadow-xs">
 <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
 <!-- Left: Dropdown pill buttons (non-clipped) & dynamic scrolling sub-filter tabs -->
-<div class="flex items-center gap-3 flex-1 min-w-0">
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full lg:flex-1 min-w-0">
 <!-- Pill dropdowns for Availability & Price -->
 <div class="flex items-center gap-2 shrink-0">
 <!-- Availability Dropdown -->
@@ -857,12 +857,12 @@
 <span aria-hidden="true">×</span>
 </button>
 <!-- Vertical divider -->
-<div class="h-4 w-px bg-slate-200 shrink-0"></div>
+<div class="hidden sm:block h-4 w-px bg-slate-200 shrink-0"></div>
 <!-- Dynamically Rendered Sub-filters for currently selected Category -->
-<div class="flex items-center gap-5 whitespace-nowrap text-xs overflow-x-auto cart-scroll py-1 flex-1 min-w-0" id="cat-subfilters"><button class="subfilter-tab active">All Items</button><button class="subfilter-tab">Visiting Cards</button><button class="subfilter-tab">Envelopes</button><button class="subfilter-tab">ID &amp; Lanyards</button><button class="subfilter-tab">Stationery</button></div>
+<div class="flex items-center gap-5 whitespace-nowrap text-xs overflow-x-auto cart-scroll py-1 w-full sm:w-auto sm:flex-1 min-w-0 max-w-full" id="cat-subfilters"><button class="subfilter-tab active">All Items</button><button class="subfilter-tab">Visiting Cards</button><button class="subfilter-tab">Envelopes</button><button class="subfilter-tab">ID &amp; Lanyards</button><button class="subfilter-tab">Stationery</button></div>
 </div>
 <!-- Right: Counter, Sort, and Grid View toggles -->
-<div class="flex items-center gap-3 shrink-0 ml-auto">
+<div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full lg:w-auto lg:ml-auto">
 <span class="text-xs font-medium text-slate-600" id="catalog-count-label">Showing 24 items</span>
 <div class="h-4 w-px bg-slate-200"></div>
 <!-- Sort Dropdown -->
