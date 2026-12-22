@@ -6119,6 +6119,7 @@
   <script>
     (function initShopifyHeadlessBridge() {
       window.INKSHEET_SHOPIFY_VARIANTS = {};
+      window.INKSHEET_SHOPIFY_IMAGES = {};
 
       function normTitle(str) {
         return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -6134,6 +6135,7 @@
                   id
                   title
                   handle
+                  featuredImage { url }
                   variants(first: 1) {
                     edges {
                       node { id }
@@ -6145,11 +6147,30 @@
           }`);
           const edges = res?.data?.products?.edges || [];
           edges.forEach(({ node }) => {
+            const key = normTitle(node.title);
             const variantId = node?.variants?.edges?.[0]?.node?.id;
             if (variantId) {
-              window.INKSHEET_SHOPIFY_VARIANTS[normTitle(node.title)] = variantId;
+              window.INKSHEET_SHOPIFY_VARIANTS[key] = variantId;
+            }
+            if (node?.featuredImage?.url) {
+              window.INKSHEET_SHOPIFY_IMAGES[key] = node.featuredImage.url;
             }
           });
+
+          if (typeof allProducts !== 'undefined' && Array.isArray(allProducts)) {
+            allProducts.forEach(prod => {
+              const liveImg = window.INKSHEET_SHOPIFY_IMAGES[normTitle(prod.title)];
+              if (liveImg) {
+                prod.img = liveImg;
+                document.querySelectorAll(`[onclick="openProductDetailById(${prod.id})"] img`).forEach(imgEl => {
+                  imgEl.src = liveImg;
+                });
+              }
+            });
+            if (typeof renderFilteredCatalog === 'function' && document.getElementById('catalog-grid')) {
+              renderFilteredCatalog();
+            }
+          }
         } catch (err) {
           console.warn('Shopify Storefront sync skipped:', err.message);
         }
