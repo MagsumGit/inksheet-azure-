@@ -2874,7 +2874,7 @@
           <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
           <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
           <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping Policy</a></li>
-          <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="openPolicyModal('refund')">Returns &amp; Reprint Policy</a></li>
+          <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refund Policy</a></li>
           <li><a class="hover:text-orange-600 transition" href="javascript:void(0)" onclick="navigateTo('about')">About Us &amp; FAQ</a></li>
           <li class="pt-1 font-bold text-brand-navy">India | INR ₹</li>
         </ul>
@@ -3216,7 +3216,20 @@
         <p class="text-slate-500">No content added yet.</p>
       </div>
       <div id="policy-modal-body-refund" class="policy-modal-pane hidden cart-scroll flex-1 overflow-y-auto px-6 py-5 space-y-4 text-xs text-slate-600 leading-relaxed">
-        <p class="text-slate-500">No content added yet.</p>
+        <p><strong class="text-slate-900">INKSHEET (Magsum Solutions Private Limited)</strong> produces custom-printed commercial and B2B orders to your exact specifications. Please review our cancellation, reprint, and refund terms below:</p>
+        <h4 class="text-sm font-bold text-slate-900 pt-1">1. Order Cancellation</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Before Pre-Press / Production:</strong> Orders may be cancelled for a full refund before artwork enters press production. Contact <a href="mailto:support@inksheet.com" class="text-orange-600 font-semibold">support@inksheet.com</a> or call <strong class="text-slate-800">+91 9003550140</strong> immediately with your Order #.</li>
+          <li><strong>After Production Starts:</strong> Once artwork passes preflight and printing begins, custom print orders cannot be cancelled or modified.</li>
+        </ul>
+        <h4 class="text-sm font-bold text-slate-900 pt-1">2. Verified Defects &amp; 48-Hour Reprint Guarantee</h4>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>If your order arrives with printing defects, wrong dimensions/stock, or transit damage, report it within <strong>48 hours of delivery</strong> with clear photos/video and your Order # to <a href="mailto:support@inksheet.com" class="text-orange-600 font-semibold">support@inksheet.com</a>.</li>
+          <li>Approved claims receive a <strong>priority free reprint</strong> or a full/partial refund.</li>
+          <li>Issues caused by low-resolution customer files, typos, or missing bleed in customer-supplied artwork are not eligible for free reprints.</li>
+        </ul>
+        <h4 class="text-sm font-bold text-slate-900 pt-1">3. Refund Processing</h4>
+        <p>Approved refunds are credited back to the original payment method (via Razorpay / UPI / card / bank) within <strong>5–7 business days</strong>.</p>
       </div>
       <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-3 shrink-0">
         <button id="policy-modal-cta" type="button" onclick="closePrivacyModal()"
@@ -6085,7 +6098,7 @@
         privacy: 'Privacy policy',
         terms: 'Terms of service',
         shipping: 'Shipping policy',
-        refund: 'Return / Reprint policy'
+        refund: 'Cancellation & Refund Policy'
       };
       const t = document.getElementById('policy-modal-title');
       const cta = document.getElementById('policy-modal-cta');
