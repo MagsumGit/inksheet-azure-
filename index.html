@@ -1781,104 +1781,101 @@
       </nav>
       <!-- Main Product Configuration Grid (Images Left, Compact Details Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start mb-10">
-        <!-- Right: Compact Specs, Pricing, & Artwork Upload -->
+        <!-- Right: Shopify-Matched Specs, Variants, & Artwork Upload -->
         <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 order-2 lg:order-2">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400" id="pdp-category-name">Signage &amp; Display</span>
-              <span class="bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider" id="pdp-badge">Whiteback 160 GSM</span>
-            </div>
-            <h1 class="text-xl font-extrabold text-slate-900 tracking-tight" id="pdp-title">160 GSM Whiteback Printed Banners</h1>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight" id="pdp-title">160 GSM Whiteback Printed Banners</h1>
             <div class="flex items-baseline gap-2.5 mt-1.5">
-              <span class="text-xl sm:text-2xl font-extrabold text-slate-900" id="pdp-price">Rs. 100.00</span>
-              <span class="text-xs text-slate-500 font-medium" id="pdp-unit-rate">Base pack rate · 18% GST added at checkout (B2B ITC)</span>
+              <span class="text-lg sm:text-xl font-bold text-slate-900" id="pdp-price">Rs. 100.00</span>
             </div>
           </div>
 
-          <!-- Interactive Stock Finish & Pack-Tier Configurator -->
-          <div class="space-y-3 pt-1" id="pdp-configurator">
-            <div>
-              <div class="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                <span>Paper &amp; Finish</span>
-                <span class="text-orange-600">Commercial Calibrated Stock</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2" id="pdp-finish-pills"></div>
+          <!-- Shopify Quantity / Variant Selector -->
+          <div class="space-y-2" id="pdp-configurator">
+            <div class="text-xs font-semibold text-slate-700" id="pdp-option-label">Quantity</div>
+            <div class="grid grid-cols-2 gap-2.5" id="pdp-tier-pills"></div>
+            <div class="hidden" id="pdp-finish-pills"></div>
+          </div>
+
+          <!-- 4-Card Spec Grid (2x2 matching Shopify PDP) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Format</span>
+              <span class="text-xs font-bold text-slate-900 mt-0.5 block" id="pdp-category-name">Signage &amp; Display</span>
             </div>
-            <div>
-              <div class="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                <span>Pack / Run Tier</span>
-                <span class="text-emerald-600">Multi-Pack Savings</span>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="pdp-tier-pills"></div>
+            <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Resolution &amp; Bleed</span>
+              <span class="text-xs font-bold text-slate-900 mt-0.5 block">300 DPI CMYK · 3mm Safe</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Courier &amp; Logistics</span>
+              <span class="text-xs font-bold text-slate-900 mt-0.5 block">Tracked India Shipping</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Tax Billing</span>
+              <span class="text-xs font-bold text-slate-900 mt-0.5 block">18% GST Input Credit</span>
             </div>
           </div>
 
           <!-- Artwork Upload Card -->
-          <label for="pdp-file-input" class="block p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 cursor-pointer hover:border-orange-300 transition">
+          <label for="pdp-file-input" class="block p-4 bg-[#fffaf3] rounded-xl border border-orange-200/80 space-y-2.5 cursor-pointer hover:border-orange-300 transition">
             <input id="pdp-file-input" type="file" accept=".pdf,.ai,.psd,.eps,.jpg,.png,.tiff" class="hidden" onchange="handlePdpFilePick(this)">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-orange-500 text-[18px]">cloud_upload</span> Upload artwork (optional)</span>
-              <span class="text-[11px] text-emerald-600 font-bold">30-pt Preflight</span>
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-800">
+              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-orange-500 text-[18px]">cloud_upload</span> Upload your artwork <span class="text-slate-400 font-normal">(optional)</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-700 font-bold">30-Pt Preflight</span>
             </div>
-            <div class="border-2 border-dashed border-slate-300 rounded-lg p-3.5 text-center bg-white hover:border-orange-500 transition">
-              <span class="text-xs text-slate-600 font-medium" id="pdp-file-label">Choose File or drag &amp; drop</span>
-              <p class="text-[10px] text-slate-400 mt-1">Formats: PDF, AI, PSD, EPS, TIFF, JPG, PNG (Up to 20 MB direct; &gt;20 MB via Drive/WeTransfer on Contact)</p>
+            <div class="border border-dashed border-orange-300/80 rounded-xl p-3.5 text-center bg-white hover:border-orange-500 transition">
+              <span class="text-xs text-slate-800 font-bold" id="pdp-file-label">Choose print file or drag &amp; drop</span>
+              <p class="text-[10px] text-slate-400 mt-1">PDF, AI, PSD, JPG, PNG, TIFF &amp; EPS · Up to 20 MB direct (&gt;20 MB via Contact Drive/WeTransfer link)</p>
             </div>
           </label>
 
-          <!-- Inline Dispatch & B2B GST Estimate -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-[11px] text-emerald-900 font-medium" id="pdp-delivery-gst">
-            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-600 text-[15px]">local_shipping</span> Standard Tracked Courier (Turnaround Confirmed on Preflight)</span>
-            <span class="font-bold">18% GST B2B Tax Invoice Supported</span>
-          </div>
-
           <!-- Quantity & Purchase CTAs -->
-          <div class="space-y-3 pt-1 max-w-md">
+          <div class="pt-1">
             <div class="flex items-center gap-2.5">
-              <div class="flex items-center border border-slate-300 rounded-lg bg-white h-10 px-1.5">
-                <button class="w-7 text-slate-500 font-bold hover:text-slate-800 text-base" onclick="adjustProductPageQty(-1)" type="button">-</button>
+              <div class="flex items-center border border-slate-300 rounded-xl bg-white h-11 px-2">
+                <button class="w-7 text-slate-500 font-bold hover:text-slate-800 text-base cursor-pointer" onclick="adjustProductPageQty(-1)" type="button">-</button>
                 <input class="w-9 text-center font-bold text-sm text-slate-800 focus:outline-none bg-transparent" id="product-detail-qty" readonly="" type="text" value="1">
-                <button class="w-7 text-slate-500 font-bold hover:text-slate-800 text-base" onclick="adjustProductPageQty(1)" type="button">+</button>
+                <button class="w-7 text-slate-500 font-bold hover:text-slate-800 text-base cursor-pointer" onclick="adjustProductPageQty(1)" type="button">+</button>
               </div>
-              <button class="flex-1 bg-white hover:bg-orange-50 border-2 border-orange-500 text-orange-600 font-bold text-xs uppercase tracking-wider h-10 rounded-lg transition flex items-center justify-center gap-2 active:scale-95 shadow-2xs" onclick="addProductFromPDP()" type="button">
-                <span class="material-symbols-outlined text-[17px]">shopping_bag</span> Add to Cart
+              <button class="flex-1 bg-[#111827] hover:bg-slate-800 text-white font-bold text-xs h-11 rounded-xl transition flex items-center justify-center gap-2 active:scale-95 shadow-xs cursor-pointer" onclick="addProductFromPDP()" type="button">
+                <span class="material-symbols-outlined text-[17px]">shopping_bag</span> Add to cart
               </button>
-              <button class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider h-10 rounded-lg transition shadow active:scale-95" onclick="handleBuyNowFromPDP()" type="button">
+              <button class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs h-11 rounded-xl transition shadow-xs active:scale-95 cursor-pointer" onclick="handleBuyNowFromPDP()" type="button">
                 Buy it now
               </button>
             </div>
           </div>
-          <!-- Trust Strip -->
-          <div class="pt-4 border-t border-slate-100 text-xs text-slate-600">
-            <div class="grid grid-cols-3 gap-2.5 pt-1 text-center text-[11px] text-slate-600 font-medium">
-              <div class="p-2.5 bg-orange-50/50 rounded-lg"><span class="material-symbols-outlined text-orange-600 text-[18px] block mb-1">verified</span>30-Pt Pre-Press</div>
-              <div class="p-2.5 bg-sky-50/60 rounded-lg"><span class="material-symbols-outlined text-sky-600 text-[18px] block mb-1">local_shipping</span>Tracked India Courier</div>
-              <div class="p-2.5 bg-emerald-50/60 rounded-lg"><span class="material-symbols-outlined text-emerald-600 text-[18px] block mb-1">verified_user</span>48h Defect Reprint</div>
-            </div>
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-orange-50/70 border border-orange-200/80">
-              <div>
-                <strong class="block text-xs font-bold text-slate-900">Ordering bulk quantities or custom sizing?</strong>
-                <span class="block text-[10.5px] text-slate-500">Dedicated B2B &amp; corporate rates available</span>
-              </div>
-              <button type="button" onclick="navigateTo('contact')" class="px-3 py-1.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-bold transition cursor-pointer shrink-0">
-                Call +91 9003550140 →
+
+          <!-- Inline Dispatch & B2B GST Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-[11px] text-emerald-900 font-medium" id="pdp-delivery-gst">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-600 text-[15px]">local_shipping</span> Courier: <strong>Tracked India Shipping (Confirmed on Preflight)</strong></span>
+            <span class="font-bold">18% GST Invoice</span>
+          </div>
+          <span class="hidden" id="pdp-badge"></span>
+          <span class="hidden" id="pdp-unit-rate"></span>
+        </div>
+        <!-- Left: Clean Sticky Gallery with Carousel Arrows & 4 Thumbs -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-3 order-1 lg:order-1">
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm p-4">
+            <div class="relative rounded-xl overflow-hidden bg-slate-50">
+              <img alt="Product Preview" class="w-full aspect-[4/3] max-h-[360px] object-cover transition duration-300" id="main-product-img" src="existing code/assets/inksheet-photo-signage.jpg">
+              <button type="button" onclick="stepPdpImage(-1)" aria-label="Previous image" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-700 shadow flex items-center justify-center cursor-pointer transition">
+                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+              </button>
+              <button type="button" onclick="stepPdpImage(1)" aria-label="Next image" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-700 shadow flex items-center justify-center cursor-pointer transition">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
               </button>
             </div>
-          </div>
-        </div>
-        <!-- Left: Clean 4:3 Sticky Gallery & Thumbs -->
-        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-3 order-1 lg:order-1">
-          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm p-3.5">
-            <img alt="Product Preview" class="w-full aspect-[4/3] max-h-[340px] object-cover rounded-xl bg-slate-50 transition duration-300" id="main-product-img" src="existing code/assets/inksheet-photo-signage.jpg">
-            <div class="grid grid-cols-4 gap-2.5 mt-3" id="pdp-thumb-row">
-              <button type="button" class="border-2 border-orange-500 rounded-lg overflow-hidden h-14 bg-white p-0.5" onclick="document.getElementById('main-product-img').src='existing code/assets/inksheet-photo-signage.jpg'">
+            <div class="grid grid-cols-4 gap-2.5 mt-3 max-w-xs mx-auto" id="pdp-thumb-row">
+              <button type="button" class="border-2 border-slate-900 rounded-lg overflow-hidden h-14 bg-white p-0.5" onclick="document.getElementById('main-product-img').src='existing code/assets/inksheet-photo-signage.jpg'">
                 <img alt="Front View" class="w-full h-full object-cover rounded" src="existing code/assets/inksheet-photo-signage.jpg">
               </button>
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-slate-600">
-              <span class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200">300 DPI CMYK · 3mm Bleed</span>
-              <span class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200">ISO 12647-2 Stock</span>
-              <span class="px-2 py-1 rounded-md bg-slate-50 border border-slate-200">30-Pt Preflight</span>
+            <div class="flex flex-wrap justify-center gap-2 mt-3.5 pt-3 border-t border-slate-100 text-[11px] font-semibold text-slate-600">
+              <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200">300 DPI CMYK · 3mm Bleed</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200">ISO 12647-2 Stock</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200">30-Pt Preflight</span>
             </div>
           </div>
         </div>
@@ -4663,33 +4660,57 @@
       return `Qty: ${raw}`;
     }
 
+    let activePdpGallery = [];
+    let activePdpGalleryIdx = 0;
+
+    function stepPdpImage(delta) {
+      if (!activePdpGallery.length) return;
+      activePdpGalleryIdx = (activePdpGalleryIdx + delta + activePdpGallery.length) % activePdpGallery.length;
+      const src = activePdpGallery[activePdpGalleryIdx];
+      const mainImg = document.getElementById('main-product-img');
+      if (mainImg && src) mainImg.src = src;
+      const btns = document.querySelectorAll('#pdp-thumb-row button');
+      btns.forEach((b, idx) => {
+        b.className = `${idx === activePdpGalleryIdx ? 'border-2 border-slate-900' : 'border border-slate-200 hover:border-slate-400'} rounded-lg overflow-hidden h-14 bg-white p-0.5 cursor-pointer transition`;
+      });
+    }
+
     function renderPdpConfigurator() {
       if (!activePdpProduct) return;
-      const finishes = getPdpFinishes(activePdpProduct);
-      const finishEl = document.getElementById('pdp-finish-pills');
       const tierEl = document.getElementById('pdp-tier-pills');
-      if (finishEl) {
-        finishEl.innerHTML = finishes.map((f, idx) => `
-          <button type="button" onclick="activePdpFinishIdx=${idx}; renderPdpConfigurator();" class="text-left px-2.5 py-2 rounded-xl border ${activePdpFinishIdx === idx ? 'border-orange-500 bg-orange-500 text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'} transition cursor-pointer">
-            <strong class="block text-[11px] leading-tight truncate">${f.name}</strong>
-            <span class="block text-[9.5px] ${activePdpFinishIdx === idx ? 'text-orange-100' : 'text-slate-400'} mt-0.5">${f.add > 0 ? `+Rs. ${f.add}` : f.sub}</span>
-          </button>`).join('');
+      const optLabel = document.getElementById('pdp-option-label');
+      const shopifyVars = activePdpProduct.shopifyVariants;
+      let finalPrice = activePdpProduct.price;
+
+      if (Array.isArray(shopifyVars) && shopifyVars.length > 0) {
+        if (optLabel) optLabel.textContent = shopifyVars[0].optionName || 'Quantity';
+        const selIdx = Math.min(activePdpTierIdx, shopifyVars.length - 1);
+        finalPrice = shopifyVars[selIdx].price || activePdpProduct.price;
+        if (tierEl) {
+          tierEl.innerHTML = shopifyVars.map((v, idx) => `
+            <button type="button" onclick="activePdpTierIdx=${idx}; renderPdpConfigurator();" class="px-3 py-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer ${selIdx === idx ? 'border-orange-400 bg-orange-50/40 text-orange-700' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'}">
+              ${v.title === 'Default Title' ? getProductQtyLabel(activePdpProduct).replace('Qty: ', '') : v.title}
+            </button>`).join('');
+        }
+      } else {
+        if (optLabel) optLabel.textContent = 'Quantity';
+        const baseLabel = getProductQtyLabel(activePdpProduct).replace('Qty: ', '');
+        const fallbackTiers = [
+          { label: baseLabel, mult: 1.0 },
+          { label: '2× Pack (-5%)', mult: 1.9 }
+        ];
+        const selIdx = Math.min(activePdpTierIdx, fallbackTiers.length - 1);
+        finalPrice = Math.round(activePdpProduct.price * fallbackTiers[selIdx].mult);
+        if (tierEl) {
+          tierEl.innerHTML = fallbackTiers.map((t, idx) => `
+            <button type="button" onclick="activePdpTierIdx=${idx}; renderPdpConfigurator();" class="px-3 py-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer ${selIdx === idx ? 'border-orange-400 bg-orange-50/40 text-orange-700' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'}">
+              ${t.label}
+            </button>`).join('');
+        }
       }
-      if (tierEl) {
-        tierEl.innerHTML = PDP_PACK_TIERS.map((t, idx) => `
-          <button type="button" onclick="activePdpTierIdx=${idx}; renderPdpConfigurator();" class="text-left px-2.5 py-2 rounded-xl border ${activePdpTierIdx === idx ? 'border-orange-500 bg-orange-50 text-orange-800 shadow-2xs' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'} transition cursor-pointer">
-            <strong class="block text-[11px] leading-tight truncate">${t.label}</strong>
-            <span class="block text-[9.5px] ${activePdpTierIdx === idx ? 'text-orange-600 font-semibold' : 'text-slate-400'} mt-0.5">${t.note}</span>
-          </button>`).join('');
-      }
-      const fin = finishes[activePdpFinishIdx] || finishes[0];
-      const tier = PDP_PACK_TIERS[activePdpTierIdx] || PDP_PACK_TIERS[0];
-      const finalPrice = Math.round((activePdpProduct.price + fin.add) * tier.mult);
+
       const priceEl = document.getElementById('pdp-price');
-      const unitEl = document.getElementById('pdp-unit-rate');
-      const qtyLabel = getProductQtyLabel(activePdpProduct);
-      if (priceEl) priceEl.textContent = `Rs. ${finalPrice.toFixed(2)}`;
-      if (unitEl) unitEl.textContent = `${qtyLabel} · ${fin.name} · ${tier.label} · 18% GST added at checkout`;
+      if (priceEl) priceEl.textContent = `Rs. ${Number(finalPrice).toFixed(2)}`;
     }
 
     function handlePdpFilePick(inp) {
@@ -4726,23 +4747,23 @@
       }
       renderPdpConfigurator();
 
-      // Dynamic related thumbnails matching the opened product (up to 3 unique images + 1 real substrate tag)
+      // Use real Shopify gallery images when available, falling back to related product images
       const thumbRow = document.getElementById('pdp-thumb-row');
       if (thumbRow) {
-        const sameSub = ALL_PRODUCTS.filter(x => x.id !== p.id && x.subcat === p.subcat && x.img !== p.img);
-        const sameCat = ALL_PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat && x.img !== p.img);
-        const altImgs = [p.img];
-        [...sameSub, ...sameCat].forEach(item => {
-          if (altImgs.length < 3 && !altImgs.includes(item.img)) altImgs.push(item.img);
-        });
-        thumbRow.innerHTML = altImgs.map((src, idx) => `
-          <button type="button" onclick="selectPdpThumb(this, '${src.replace(/'/g, "\\'")}')" class="${idx === 0 ? 'border-2 border-orange-500' : 'border border-slate-200 hover:border-slate-400'} rounded-lg overflow-hidden h-16 bg-white p-1 cursor-pointer transition">
+        let altImgs = Array.isArray(p.shopifyImages) && p.shopifyImages.length > 0 ? [...p.shopifyImages] : [p.img];
+        if (altImgs.length < 4) {
+          const sameSub = ALL_PRODUCTS.filter(x => x.id !== p.id && x.subcat === p.subcat && x.img !== p.img);
+          const sameCat = ALL_PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat && x.img !== p.img);
+          [...sameSub, ...sameCat].forEach(item => {
+            if (altImgs.length < 4 && !altImgs.includes(item.img)) altImgs.push(item.img);
+          });
+        }
+        activePdpGallery = altImgs.slice(0, 4);
+        activePdpGalleryIdx = 0;
+        thumbRow.innerHTML = activePdpGallery.map((src, idx) => `
+          <button type="button" onclick="activePdpGalleryIdx=${idx}; selectPdpThumb(this, '${src.replace(/'/g, "\\'")}')" class="${idx === 0 ? 'border-2 border-slate-900' : 'border border-slate-200 hover:border-slate-400'} rounded-lg overflow-hidden h-14 bg-white p-0.5 cursor-pointer transition">
             <img alt="${p.title} view ${idx + 1}" class="w-full h-full object-cover rounded" src="${src}">
-          </button>`).join('') + `
-          <div class="border border-slate-200 rounded-lg flex flex-col items-center justify-center bg-slate-50 text-[10px] text-slate-600 font-semibold p-1.5 text-center leading-tight">
-            <span class="material-symbols-outlined text-[17px] text-orange-500 mb-0.5">layers</span>
-            <span class="line-clamp-2">${p.badge}</span>
-          </div>`;
+          </button>`).join('');
       }
 
       // Rich, truthful Overview populated strictly from verified product attributes
@@ -4806,8 +4827,8 @@
       if (row) {
         row.querySelectorAll('button').forEach(b => {
           b.className = b === btn
-            ? 'border-2 border-orange-500 rounded-lg overflow-hidden h-16 bg-white p-1 cursor-pointer transition'
-            : 'border border-slate-200 hover:border-slate-400 rounded-lg overflow-hidden h-16 bg-white p-1 cursor-pointer transition';
+            ? 'border-2 border-slate-900 rounded-lg overflow-hidden h-14 bg-white p-0.5 cursor-pointer transition'
+            : 'border border-slate-200 hover:border-slate-400 rounded-lg overflow-hidden h-14 bg-white p-0.5 cursor-pointer transition';
         });
       }
     }
@@ -6166,9 +6187,17 @@
                   title
                   handle
                   featuredImage { url }
-                  variants(first: 1) {
+                  images(first: 6) {
+                    edges { node { url } }
+                  }
+                  options { name }
+                  variants(first: 10) {
                     edges {
-                      node { id }
+                      node {
+                        id
+                        title
+                        price { amount }
+                      }
                     }
                   }
                 }
@@ -6176,25 +6205,43 @@
             }
           }`);
           const edges = res?.data?.products?.edges || [];
+          const shopifyCatalogByTitle = {};
           edges.forEach(({ node }) => {
             const key = normTitle(node.title);
-            const variantId = node?.variants?.edges?.[0]?.node?.id;
+            const variantEdges = node?.variants?.edges || [];
+            const variantId = variantEdges[0]?.node?.id;
             if (variantId) {
               window.INKSHEET_SHOPIFY_VARIANTS[key] = variantId;
             }
             if (node?.featuredImage?.url) {
               window.INKSHEET_SHOPIFY_IMAGES[key] = node.featuredImage.url;
             }
+            const imgs = (node?.images?.edges || []).map(e => e?.node?.url).filter(Boolean);
+            const optName = node?.options?.[0]?.name || 'Quantity';
+            const vars = variantEdges.map(e => ({
+              id: e.node.id,
+              title: e.node.title,
+              optionName: optName,
+              price: parseFloat(e.node?.price?.amount || '0') || 0
+            }));
+            shopifyCatalogByTitle[key] = { imgs, vars };
           });
 
-          if (typeof allProducts !== 'undefined' && Array.isArray(allProducts)) {
-            allProducts.forEach(prod => {
-              const liveImg = window.INKSHEET_SHOPIFY_IMAGES[normTitle(prod.title)];
+          if (typeof ALL_PRODUCTS !== 'undefined' && Array.isArray(ALL_PRODUCTS)) {
+            ALL_PRODUCTS.forEach(prod => {
+              const key = normTitle(prod.title);
+              const liveImg = window.INKSHEET_SHOPIFY_IMAGES[key];
+              const info = shopifyCatalogByTitle[key];
               if (liveImg) {
                 prod.img = liveImg;
                 document.querySelectorAll(`[onclick="openProductDetailById(${prod.id})"] img`).forEach(imgEl => {
                   imgEl.src = liveImg;
                 });
+              }
+              if (info?.imgs?.length) prod.shopifyImages = info.imgs;
+              if (info?.vars?.length) {
+                prod.shopifyVariants = info.vars;
+                if (info.vars[0].price > 0) prod.price = info.vars[0].price;
               }
             });
             if (typeof renderFilteredCatalog === 'function' && document.getElementById('catalog-grid')) {
