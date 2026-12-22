@@ -37,6 +37,11 @@
     }
   </script>
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #F9F9F6;
@@ -48,6 +53,8 @@
 
     .page-view {
       display: none;
+      max-width: 100%;
+      overflow-x: hidden;
       animation: fadeIn 0.2s ease-in-out;
     }
 
@@ -101,8 +108,8 @@
       border-bottom: 2px solid transparent;
     }
 
-    .ink-catbar { display: block; position: relative; background: #ffffff; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #e2e8f0; z-index: 40; }
-    .ink-catbar__inner { max-width: 1360px; margin: 0 auto; padding-inline: 1rem; display: flex; align-items: center; gap: 18px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+    .ink-catbar { display: block; position: relative; width: 100%; max-width: 100vw; overflow: hidden; background: #ffffff; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #e2e8f0; z-index: 40; }
+    .ink-catbar__inner { width: 100%; max-width: 1360px; margin: 0 auto; padding-inline: 1rem; display: flex; align-items: center; gap: 18px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; box-sizing: border-box; }
     .ink-catbar__inner::-webkit-scrollbar { height: 3px; }
     .ink-catbar__inner::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     .ink-catbar__item { position: static; flex-shrink: 0; }
