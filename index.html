@@ -6272,12 +6272,17 @@
 
     function requestOtp() {
       const input = document.getElementById('auth-identifier-input');
-      if (!input || !input.value.trim()) {
+      const email = input ? input.value.trim() : '';
+      if (!email) {
         alert('Please enter your email address');
         input && input.focus();
         return;
       }
-      userProfile.email = input.value.trim();
+      if (typeof startShopifyCustomerLogin === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.customerAccount?.clientId) {
+        startShopifyCustomerLogin(email);
+        return;
+      }
+      userProfile.email = email;
       document.getElementById('otp-section').classList.remove('hidden');
       document.getElementById('auth-get-otp-btn').classList.add('hidden');
       const otpInput = document.getElementById('auth-otp-input');
@@ -6294,6 +6299,10 @@
     }
 
     function handleShopPaySignIn() {
+      if (typeof startShopifyCustomerLogin === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.customerAccount?.clientId) {
+        startShopifyCustomerLogin();
+        return;
+      }
       completeLogin();
     }
 
@@ -6341,6 +6350,10 @@
       isLoggedIn = false;
       closeAccountDropdown();
       updateHeaderAuthUI();
+      if (typeof shopifyCustomerLogout === 'function' && localStorage.getItem('inksheet_customer_access_token')) {
+        shopifyCustomerLogout();
+        return;
+      }
       navigateTo('home');
     }
 
@@ -6459,7 +6472,25 @@
         }
       };
 
+      async function syncShopifyCustomerSession() {
+        if (typeof handleShopifyCustomerCallback !== 'function') return;
+        try {
+          const customer = await handleShopifyCustomerCallback();
+          if (customer) {
+            const fullName = [customer.firstName, customer.lastName].filter(Boolean).join(' ').trim();
+            if (fullName) userProfile.name = fullName;
+            if (customer.emailAddress?.emailAddress) userProfile.email = customer.emailAddress.emailAddress;
+            if (customer.phoneNumber?.phoneNumber) userProfile.phone = customer.phoneNumber.phoneNumber;
+            isLoggedIn = true;
+            if (typeof syncProfileUI === 'function') syncProfileUI();
+          }
+        } catch (err) {
+          console.warn('Shopify Customer session sync skipped:', err.message);
+        }
+      }
+
       loadShopifyVariants();
+      syncShopifyCustomerSession();
     })();
   </script>
 
