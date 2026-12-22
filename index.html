@@ -1851,6 +1851,10 @@
                 <p class="text-[10px] text-slate-400 mt-1">PDF, AI, PSD, JPG, PNG, TIFF &amp; EPS · Up to 20 MB direct (&gt;20 MB via Contact Drive/WeTransfer link)</p>
               </div>
             </label>
+            <p id="pdp-upload-error" class="hidden text-xs font-semibold text-red-600 flex items-center gap-1.5 pt-0.5">
+              <span class="material-symbols-outlined text-[15px]">error</span>
+              <span>Please upload your artwork file, or select "No Design Yet" to continue.</span>
+            </p>
           </div>
 
           <!-- Quantity & Purchase CTAs -->
@@ -4932,15 +4936,17 @@
     function addProductFromPDP() {
       const fileInp = document.getElementById('pdp-file-input');
       const dropzone = document.getElementById('pdp-upload-dropzone');
+      const errEl = document.getElementById('pdp-upload-error');
       if (pdpDesignMode === 'upload' && (!fileInp || !fileInp.files || fileInp.files.length === 0)) {
+        if (errEl) errEl.classList.remove('hidden');
         if (dropzone) {
           dropzone.classList.add('ring-2', 'ring-red-500');
           dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
           setTimeout(() => dropzone.classList.remove('ring-2', 'ring-red-500'), 2200);
         }
-        alert('Please upload your artwork file first, or select "No Design Yet" to continue.');
         return false;
       }
+      if (errEl) errEl.classList.add('hidden');
 
       const title = document.getElementById('pdp-title').textContent;
       const priceText = document.getElementById('pdp-price').textContent.replace('Rs. ', '').trim();
