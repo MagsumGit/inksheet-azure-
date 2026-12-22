@@ -115,6 +115,35 @@ async function fetchShopifyCustomerProfile(accessToken) {
           lastName
           emailAddress { emailAddress }
           phoneNumber { phoneNumber }
+          addresses(first: 10) {
+            nodes {
+              id
+              name
+              formatted
+              phoneNumber
+            }
+          }
+          orders(first: 20, sortKey: PROCESSED_AT, reverse: true) {
+            nodes {
+              id
+              name
+              processedAt
+              financialStatus
+              fulfillments(first: 1) {
+                nodes { status }
+              }
+              totalPrice {
+                amount
+                currencyCode
+              }
+              lineItems(first: 10) {
+                nodes {
+                  title
+                  quantity
+                }
+              }
+            }
+          }
         }
       }`
     })

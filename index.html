@@ -2112,34 +2112,32 @@
           <div class="lg:col-span-5 flex items-start gap-4">
             <div id="acct-avatar-initials"
               class="w-16 h-16 rounded-2xl bg-brand-navy text-white flex items-center justify-center font-extrabold text-xl shadow-md shrink-0 border-2 border-orange-500">
-              AK
+              IN
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="acct-summary-name" class="text-lg font-extrabold text-slate-900">Ananya Kapoor</h2>
+                <h2 id="acct-summary-name" class="text-lg font-extrabold text-slate-900">Guest</h2>
                 <span
                   class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-100 text-emerald-600 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  <span class="material-symbols-outlined text-[12px]">verified</span> Verified B2B
+                  <span class="material-symbols-outlined text-[12px]">verified</span> Customer Account
                 </span>
                 <button type="button" onclick="switchAccountTab('profile'); toggleProfileEdit(true);"
                   class="inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-2.5 py-0.5 rounded-full transition cursor-pointer">
                   <span class="material-symbols-outlined text-[13px]">edit</span> Edit User
                 </button>
               </div>
-              <p id="acct-summary-company" class="text-xs font-semibold text-slate-700 mt-0.5">Studio Ink Design Labs
-                Pvt Ltd</p>
+              <p id="acct-summary-company" class="text-xs font-semibold text-slate-700 mt-0.5">—</p>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-slate-500">
                 <span class="flex items-center gap-1"><span
                     class="material-symbols-outlined text-[14px] text-slate-400">mail</span> <span
-                    id="acct-summary-email">ananya.kapoor@studioink.design</span></span>
+                    id="acct-summary-email">—</span></span>
                 <span class="flex items-center gap-1"><span
                     class="material-symbols-outlined text-[14px] text-slate-400">call</span> <span
-                    id="acct-summary-phone">+91 98201 44521</span></span>
+                    id="acct-summary-phone">—</span></span>
               </div>
               <div
                 class="mt-2 text-[11px] font-mono text-slate-600 bg-slate-50 px-2.5 py-1 rounded inline-block border border-slate-200">
-                GSTIN: <span id="acct-summary-gstin" class="font-bold text-slate-900">27AABCS1429B1Z8</span> (18% ITC
-                Applied)
+                GSTIN: <span id="acct-summary-gstin" class="font-bold text-slate-900">—</span>
               </div>
             </div>
           </div>
@@ -2149,18 +2147,15 @@
             class="lg:col-span-7 grid grid-cols-3 gap-3 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-6">
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-center">
               <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Total Orders</span>
-              <span id="acct-stat-orders" class="text-xl font-extrabold text-slate-900 mt-0.5 block">14</span>
-              <span class="text-[10px] text-emerald-600 font-semibold">100% On-Time</span>
+              <span id="acct-stat-orders" class="text-xl font-extrabold text-slate-900 mt-0.5 block">0</span>
             </div>
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-center">
               <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Total Spent</span>
-              <span id="acct-stat-spent" class="text-xl font-extrabold text-slate-900 mt-0.5 block">₹48,250</span>
-              <span class="text-[10px] text-slate-500">₹7,360 ITC saved</span>
+              <span id="acct-stat-spent" class="text-xl font-extrabold text-slate-900 mt-0.5 block">₹0</span>
             </div>
             <div class="bg-orange-50 rounded-xl p-3.5 border border-orange-100 text-center">
               <span class="text-[10px] uppercase font-bold text-orange-600 tracking-wider block">Active Shipments</span>
-              <span id="acct-stat-active" class="text-xl font-extrabold text-orange-600 mt-0.5 block">2</span>
-              <span class="text-[10px] text-orange-500 font-semibold">In Production / Transit</span>
+              <span id="acct-stat-active" class="text-xl font-extrabold text-orange-600 mt-0.5 block">0</span>
             </div>
           </div>
         </div>
@@ -2171,7 +2166,7 @@
         <button type="button" onclick="switchAccountTab('orders')" id="tab-btn-orders"
           class="pb-3 border-b-2 border-orange-500 text-orange-600 font-bold flex items-center gap-2 whitespace-nowrap cursor-pointer transition">
           <span class="material-symbols-outlined text-[18px]">inventory_2</span> Orders (<span
-            id="acct-tab-orders-count">14</span>)
+            id="acct-tab-orders-count">0</span>)
         </button>
         <button type="button" onclick="switchAccountTab('profile')" id="tab-btn-profile"
           class="pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 whitespace-nowrap cursor-pointer transition">
@@ -2204,236 +2199,12 @@
 
         <!-- Orders List -->
         <div id="orders-list-container" class="space-y-4">
-          <!-- Order 1: Active In Transit -->
-          <div class="order-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-            data-status="active" data-search="ink-883921 160 gsm whiteback printed banners">
-            <!-- Top Meta Strip -->
-            <div
-              class="bg-slate-50/80 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Order Placed</span>
-                  <span class="font-semibold text-slate-800">14 Oct 2025</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Total (Incl. GST)</span>
-                  <span class="font-extrabold text-slate-900">Rs. 1,180.00</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Ship To</span>
-                  <span class="font-semibold text-slate-800">Studio Ink HQ, Bengaluru</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[11px] font-mono font-bold text-slate-600">ORDER #INK-883921</span>
-                <span
-                  class="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-600 rounded-full font-bold text-[10px] uppercase tracking-wider inline-flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span> Out for Delivery
-                </span>
-              </div>
-            </div>
-
-            <div class="p-5 space-y-5">
-              <!-- Product & Artwork Proof Row -->
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="flex items-start gap-4">
-                  <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrBsTpXPACBhu-uV6953JwbKw8WkpxZK96qxDqAwg2sp6P2VgmSyI0QGEvJBnGYD6-luz8bK49OS_1mAqAhKFuDYg0lZH5_7qSYmFln2YjtVHal1UQAiLMdtq5Zc7ax2BzwaaUpefJpwP25wWq6RZetkD5BJivngI-_bE9dxIz28O8bNTDyxCmOdXUBY7XjfZrUfT5OdIfRpIbfpm_syyBR040pzs0LIlZnAvyrfgQjW"
-                    alt="Banner" class="w-20 h-20 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0">
-                  <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-slate-900">160 GSM Whiteback Printed Banners</h3>
-                    <p class="text-xs text-slate-500">Size: <strong class="text-slate-700">2 × 5 ft</strong> · Qty:
-                      <strong class="text-slate-700">10 Pcs</strong> · Finish: <strong class="text-slate-700">Reinforced
-                        Hem + Eyelets</strong>
-                    </p>
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
-                      <span
-                        class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                        <span class="material-symbols-outlined text-[13px]">verified</span> Pre-Press Proof Approved
-                      </span>
-                      <span class="text-[11px] font-mono text-slate-500">File: Event_Banner_2x5_CMYK.pdf</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button"
-                    onclick="alert('Tracking BlueDart AWB BLR-883921: Out for delivery in Indiranagar, Bengaluru.')"
-                    class="px-3.5 py-2 border border-slate-200 hover:border-slate-900 bg-white text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">local_shipping</span> Track Package
-                  </button>
-                  <button type="button"
-                    onclick="reorderItem('160 GSM Whiteback Printed Banners', 100.00, '2 × 5 ft · Hem + Eyelets')"
-                    class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">autorenew</span> Reorder
-                  </button>
-                </div>
-              </div>
-
-              <!-- 4-Step Production Pipeline -->
-              <div class="bg-slate-50 rounded-xl border border-slate-200 p-4">
-                <div class="grid grid-cols-4 gap-2 text-[11px]">
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-bold">
-                    <span
-                      class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] inline-flex items-center justify-center shrink-0">✓</span>
-                    <span class="truncate">Order Placed</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-bold">
-                    <span
-                      class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] inline-flex items-center justify-center shrink-0">✓</span>
-                    <span class="truncate">Pre-Press Proof</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-emerald-700 font-bold">
-                    <span
-                      class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] inline-flex items-center justify-center shrink-0">✓</span>
-                    <span class="truncate">Printed &amp; QC</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 text-orange-600 font-bold">
-                    <span
-                      class="w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] inline-flex items-center justify-center shrink-0 animate-pulse">4</span>
-                    <span class="truncate">Out for Delivery</span>
-                  </div>
-                </div>
-                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-3">
-                  <div class="bg-gradient-to-r from-emerald-500 to-orange-500 h-full w-11/12 rounded-full"></div>
-                </div>
-              </div>
-
-              <div
-                class="flex flex-wrap items-center justify-between pt-2 border-t border-slate-100 gap-2 text-[11px] text-slate-500">
-                <span>Courier: <strong class="text-slate-700 font-mono">BlueDart BLR-883921</strong> · Est. Delivery:
-                  <strong class="text-slate-700">Tomorrow by 6:00 PM</strong></span>
-                <div class="flex items-center gap-3">
-                  <button type="button" onclick="alert('Opening digital proof PDF for Order #INK-883921...')"
-                    class="font-semibold text-slate-700 hover:text-orange-600 cursor-pointer">View Print Proof</button>
-                  <button type="button" onclick="alert('Downloading GST Tax Invoice for Order #INK-883921...')"
-                    class="font-semibold text-orange-600 hover:underline flex items-center gap-1 cursor-pointer">
-                    <span class="material-symbols-outlined text-[15px]">download</span> GST Invoice
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Order 2: Delivered -->
-          <div class="order-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-            data-status="delivered" data-search="ink-872109 custom foil business cards 350 gsm">
-            <div
-              class="bg-slate-50/80 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Order Placed</span>
-                  <span class="font-semibold text-slate-800">06 Oct 2025</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Total (Incl. GST)</span>
-                  <span class="font-extrabold text-slate-900">Rs. 2,150.00</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Ship To</span>
-                  <span class="font-semibold text-slate-800">Lower Parel Office, Mumbai</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[11px] font-mono font-bold text-slate-600">ORDER #INK-872109</span>
-                <span
-                  class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full font-bold text-[10px] uppercase tracking-wider">Delivered
-                  08 Oct 2025</span>
-              </div>
-            </div>
-            <div class="p-5 space-y-4">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="flex items-start gap-4">
-                  <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrB5kR0nOSz3CUTRYjvqLhJC20JXGp05iSlHLRYJPjafy99pEt4KPnmF-rawZ-mw6I_pvEVasgrEK2a5lOPZuZnNrQrwZPO_EElb1BpHdgXxQkchES8D4EVtPT4yLyMRUd-urE_qrGBhSpcdNRTICAwzJWBW9LK4cUDFOssXG8GD-VRIv7vOM9GkNnTg6-4j0fxvu2DWDHv9eG8Zt0P7q7oHQnyxpwTa7SGz3LNblNWk"
-                    alt="Business Cards"
-                    class="w-20 h-20 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0">
-                  <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-slate-900">Custom Foil Business Cards (500 Pcs)</h3>
-                    <p class="text-xs text-slate-500">Stock: <strong class="text-slate-700">350 GSM Matte Silk</strong>
-                      · Finish: <strong class="text-slate-700">Rose Gold Foil + Velvet Matt</strong></p>
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
-                      <span
-                        class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                        <span class="material-symbols-outlined text-[13px]">verified</span> 100% Quality Pass
-                      </span>
-                      <span class="text-[11px] font-mono text-slate-500">File: StudioInk_Official_Logo_Curved.pdf</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button" onclick="alert('Downloading GST Tax Invoice for Order #INK-872109...')"
-                    class="px-3.5 py-2 border border-slate-200 hover:border-slate-900 bg-white text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">download</span> GST Invoice
-                  </button>
-                  <button type="button"
-                    onclick="reorderItem('Custom Foil Business Cards', 2150.00, '350 GSM Matte Silk · Rose Gold Foil')"
-                    class="px-4 py-2 bg-brand-navy hover:bg-brand-deep text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">autorenew</span> Reorder
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Order 3: Delivered -->
-          <div class="order-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-            data-status="delivered" data-search="ink-864192 tri-fold marketing brochures 300 gsm">
-            <div
-              class="bg-slate-50/80 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Order Placed</span>
-                  <span class="font-semibold text-slate-800">25 Sep 2025</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Total (Incl. GST)</span>
-                  <span class="font-extrabold text-slate-900">Rs. 4,750.00</span>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 font-bold uppercase block">Ship To</span>
-                  <span class="font-semibold text-slate-800">Indiranagar Hub, Bengaluru</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-[11px] font-mono font-bold text-slate-600">ORDER #INK-864192</span>
-                <span
-                  class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full font-bold text-[10px] uppercase tracking-wider">Delivered
-                  28 Sep 2025</span>
-              </div>
-            </div>
-            <div class="p-5 space-y-4">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="flex items-start gap-4">
-                  <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrDu9o8oZSDscJw6uoROc8IEBqCMUZ6q9lWwNP-hRG5c6a7c8qXJyaLtNwKgnzrJRixCGLqqbuQBvuZ-wNCrQ7ftOSQ_vzdXKV88iJ4ndGDWNsgIZLju-mUFCv07c1I0zAJEW1ywexhTsSlkXavAxWm7d5YwAXlmrdHMOSqCRjrFO4gl9AXV-_qoBc7SCDpLqiTygIJicGW3UsVNG_8HPvLsaqla8OObZ8X8EOmj7vCWfg"
-                    alt="Brochures"
-                    class="w-20 h-20 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0">
-                  <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-slate-900">Tri-Fold Marketing Brochures (1,000 Pcs)</h3>
-                    <p class="text-xs text-slate-500">Stock: <strong class="text-slate-700">300 GSM FSC Imported
-                        Silk</strong> · Fold: <strong class="text-slate-700">Creased 6pp Tri-Fold</strong></p>
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
-                      <span
-                        class="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded">
-                        <span class="material-symbols-outlined text-[13px]">verified</span> Vector CMYK Passed
-                      </span>
-                      <span class="text-[11px] font-mono text-slate-500">File: GoldFoil_Brochure_Cover_A4.ai</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  <button type="button" onclick="alert('Downloading GST Tax Invoice for Order #INK-864192...')"
-                    class="px-3.5 py-2 border border-slate-200 hover:border-slate-900 bg-white text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">download</span> GST Invoice
-                  </button>
-                  <button type="button"
-                    onclick="reorderItem('Tri-Fold Marketing Brochures', 4750.00, '300 GSM Silk · 1,000 Pcs')"
-                    class="px-4 py-2 bg-brand-navy hover:bg-brand-deep text-white text-xs font-bold rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">autorenew</span> Reorder
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div id="orders-empty-state" class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <span class="material-symbols-outlined text-4xl text-slate-300">inventory_2</span>
+            <h3 class="text-sm font-extrabold text-slate-900">No orders yet</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Your real Shopify orders will appear here once you place an order.</p>
+            <button type="button" onclick="navigateTo('collection')"
+              class="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-lg transition cursor-pointer">Browse Products</button>
           </div>
         </div>
       </div>
@@ -2460,31 +2231,30 @@
           <div id="profile-view-mode" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Full Name</span>
-              <span id="prof-disp-name" class="text-sm font-bold text-slate-900 mt-1 block">Ananya Kapoor</span>
+              <span id="prof-disp-name" class="text-sm font-bold text-slate-900 mt-1 block">—</span>
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Email Address</span>
               <span id="prof-disp-email"
-                class="text-sm font-bold text-slate-900 mt-1 block">ananya.kapoor@studioink.design</span>
+                class="text-sm font-bold text-slate-900 mt-1 block">—</span>
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Phone Number</span>
-              <span id="prof-disp-phone" class="text-sm font-bold text-slate-900 mt-1 block">+91 98201 44521</span>
+              <span id="prof-disp-phone" class="text-sm font-bold text-slate-900 mt-1 block">—</span>
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Company / Studio Name</span>
-              <span id="prof-disp-company" class="text-sm font-bold text-slate-900 mt-1 block">Studio Ink Design Labs
-                Pvt Ltd</span>
+              <span id="prof-disp-company" class="text-sm font-bold text-slate-900 mt-1 block">—</span>
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Registered GSTIN</span>
               <span id="prof-disp-gstin"
-                class="text-sm font-mono font-bold text-slate-900 mt-1 block">27AABCS1429B1Z8</span>
+                class="text-sm font-mono font-bold text-slate-900 mt-1 block">—</span>
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
               <span class="text-[10px] text-slate-400 font-bold uppercase block">Accounts / Invoice Email</span>
               <span id="prof-disp-invoice-email"
-                class="text-sm font-bold text-slate-900 mt-1 block">billing@studioink.design</span>
+                class="text-sm font-bold text-slate-900 mt-1 block">—</span>
             </div>
           </div>
 
@@ -2495,37 +2265,37 @@
                 <label class="block text-slate-700 font-bold mb-1.5">Full Name *</label>
                 <input type="text" id="prof-input-name" required
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="Ananya Kapoor">
+                  value="">
               </div>
               <div>
                 <label class="block text-slate-700 font-bold mb-1.5">Email Address *</label>
                 <input type="email" id="prof-input-email" required
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="ananya.kapoor@studioink.design">
+                  value="">
               </div>
               <div>
                 <label class="block text-slate-700 font-bold mb-1.5">Phone Number *</label>
                 <input type="tel" id="prof-input-phone" required
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="+91 98201 44521">
+                  value="">
               </div>
               <div>
                 <label class="block text-slate-700 font-bold mb-1.5">Company / Studio Name</label>
                 <input type="text" id="prof-input-company"
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="Studio Ink Design Labs Pvt Ltd">
+                  value="">
               </div>
               <div>
                 <label class="block text-slate-700 font-bold mb-1.5">Registered GSTIN</label>
                 <input type="text" id="prof-input-gstin"
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="27AABCS1429B1Z8">
+                  value="">
               </div>
               <div>
                 <label class="block text-slate-700 font-bold mb-1.5">Accounts / Invoice Email</label>
                 <input type="email" id="prof-input-invoice-email"
                   class="w-full h-10 px-3 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-navy"
-                  value="billing@studioink.design">
+                  value="">
               </div>
             </div>
             <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -2551,36 +2321,7 @@
             </button>
           </div>
           <div id="profile-addresses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-slate-50/70 rounded-xl border-2 border-orange-500 p-4 relative">
-              <div class="flex items-center justify-between mb-2">
-                <span
-                  class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-700 uppercase tracking-wide">Default
-                  Address</span>
-                <span class="text-[11px] font-bold text-slate-400">Headquarters</span>
-              </div>
-              <h4 class="text-sm font-extrabold text-slate-900">Studio Ink Design Labs — Bengaluru HQ</h4>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Plot 44-B, 1st Cross, 100 Feet Road, HAL 2nd Stage,
-                Indiranagar, Bengaluru, Karnataka 560038</p>
-              <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                <span class="text-slate-500">Contact: <strong class="text-slate-800">+91 98201 44521</strong></span>
-              </div>
-            </div>
-            <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4 relative">
-              <div class="flex items-center justify-between mb-2">
-                <span
-                  class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700 uppercase tracking-wide">Branch
-                  Office</span>
-                <span class="text-[11px] font-bold text-slate-400">Regional Hub</span>
-              </div>
-              <h4 class="text-sm font-extrabold text-slate-900">Studio Ink Creative Studio — Mumbai</h4>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Suite 702, Trade Tower A, Senapati Bapat Marg,
-                Lower Parel, Mumbai, Maharashtra 400013</p>
-              <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                <span class="text-slate-500">Contact: <strong class="text-slate-800">+91 98199 82341</strong></span>
-                <button type="button" onclick="alert('Default delivery address updated!')"
-                  class="text-xs font-semibold text-orange-600 hover:underline cursor-pointer">Set Default</button>
-              </div>
-            </div>
+            <div class="col-span-full text-center py-6 text-xs text-slate-400">No saved delivery addresses yet.</div>
           </div>
         </div>
 
@@ -2599,38 +2340,7 @@
                 onchange="if(this.files[0]) alert('Uploaded '+this.files[0].name+' to your Pre-Press Vault!')">
             </label>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="material-symbols-outlined text-orange-600 text-2xl">picture_as_pdf</span>
-                <span
-                  class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold uppercase">300
-                  DPI CMYK</span>
-              </div>
-              <h4 class="text-xs font-bold text-slate-900 truncate">StudioInk_Official_Logo_Curved.pdf</h4>
-              <p class="text-[11px] text-slate-400">Business Cards, Envelopes · 4.2 MB</p>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="material-symbols-outlined text-blue-600 text-2xl">layers</span>
-                <span
-                  class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold uppercase">Foil
-                  Vector</span>
-              </div>
-              <h4 class="text-xs font-bold text-slate-900 truncate">GoldFoil_Brochure_Cover_A4.ai</h4>
-              <p class="text-[11px] text-slate-400">Tri-Fold Brochures · 18.6 MB</p>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="material-symbols-outlined text-orange-500 text-2xl">brush</span>
-                <span
-                  class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold uppercase">Bleed
-                  Checked</span>
-              </div>
-              <h4 class="text-xs font-bold text-slate-900 truncate">Event_Standee_3x6ft_Photogloss.pdf</h4>
-              <p class="text-[11px] text-slate-400">Signage &amp; Standee · 34.1 MB</p>
-            </div>
-          </div>
+          <div class="text-center py-6 text-xs text-slate-400">No saved artwork files yet.</div>
         </div>
       </div>
     </div>
@@ -6020,27 +5730,28 @@
     let activeOrderStatusFilter = 'all';
 
     const userProfile = {
-      name: 'Ananya Kapoor',
-      email: 'ananya.kapoor@studioink.design',
-      phone: '+91 98201 44521',
-      company: 'Studio Ink Design Labs Pvt Ltd',
-      gstin: '27AABCS1429B1Z8',
-      invoiceEmail: 'billing@studioink.design'
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      gstin: '',
+      invoiceEmail: ''
     };
 
     function getUserInitials(fullName) {
-      const parts = (fullName || 'User').trim().split(/\s+/);
+      const parts = (fullName || 'IN').trim().split(/\s+/);
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
     function syncProfileUI() {
-      const initials = getUserInitials(userProfile.name);
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      const displayName = userProfile.name || userProfile.email || 'Guest';
+      const initials = getUserInitials(userProfile.name || userProfile.email || 'IN');
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
 
       setTxt('acct-avatar-initials', initials);
-      setTxt('acct-summary-name', userProfile.name);
+      setTxt('acct-summary-name', displayName);
       setTxt('acct-summary-company', userProfile.company);
       setTxt('acct-summary-email', userProfile.email);
       setTxt('acct-summary-phone', userProfile.phone);
@@ -6472,6 +6183,66 @@
         }
       };
 
+      function renderShopifyCustomerOrders(orders) {
+        const container = document.getElementById('orders-list-container');
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        if (!Array.isArray(orders) || orders.length === 0) {
+          setTxt('acct-stat-orders', '0');
+          setTxt('acct-stat-spent', '₹0');
+          setTxt('acct-stat-active', '0');
+          setTxt('acct-tab-orders-count', '0');
+          return;
+        }
+        let totalSpent = 0;
+        let activeCount = 0;
+        const cardsHtml = orders.map(order => {
+          const amount = parseFloat(order?.totalPrice?.amount || '0') || 0;
+          totalSpent += amount;
+          const fulfillStatus = order?.fulfillments?.nodes?.[0]?.status || 'UNFULFILLED';
+          const isDelivered = fulfillStatus === 'SUCCESS' || fulfillStatus === 'DELIVERED';
+          if (!isDelivered) activeCount += 1;
+          const dateStr = order.processedAt ? new Date(order.processedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+          const itemsText = (order?.lineItems?.nodes || []).map(i => `${i.title} × ${i.quantity}`).join(', ') || 'Print Order';
+          const statusBadge = isDelivered
+            ? `<span class="px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full font-bold text-[10px] uppercase tracking-wider">Delivered</span>`
+            : `<span class="px-2.5 py-1 bg-orange-50 border border-orange-200 text-orange-600 rounded-full font-bold text-[10px] uppercase tracking-wider">${fulfillStatus}</span>`;
+          return `
+            <div class="order-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-status="${isDelivered ? 'delivered' : 'active'}" data-search="${(order.name + ' ' + itemsText).toLowerCase()}">
+              <div class="bg-slate-50/80 border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <div><span class="text-[10px] text-slate-400 font-bold uppercase block">Order Placed</span><span class="font-semibold text-slate-800">${dateStr}</span></div>
+                  <div><span class="text-[10px] text-slate-400 font-bold uppercase block">Total</span><span class="font-extrabold text-slate-900">₹${amount.toFixed(2)}</span></div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-[11px] font-mono font-bold text-slate-600">ORDER ${order.name || ''}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+              <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs font-semibold text-slate-800">${itemsText}</p>
+                <span class="text-[11px] font-medium text-slate-500">Payment: ${order.financialStatus || '—'}</span>
+              </div>
+            </div>`;
+        }).join('');
+        if (container) container.innerHTML = cardsHtml;
+        setTxt('acct-stat-orders', String(orders.length));
+        setTxt('acct-stat-spent', `₹${Math.round(totalSpent).toLocaleString('en-IN')}`);
+        setTxt('acct-stat-active', String(activeCount));
+        setTxt('acct-tab-orders-count', String(orders.length));
+      }
+
+      function renderShopifyCustomerAddresses(addresses) {
+        const grid = document.getElementById('profile-addresses-grid');
+        if (!grid || !Array.isArray(addresses) || addresses.length === 0) return;
+        grid.innerHTML = addresses.map((addr, idx) => `
+          <div class="bg-slate-50/70 rounded-xl ${idx === 0 ? 'border-2 border-orange-500' : 'border border-slate-200'} p-4">
+            <h4 class="text-sm font-extrabold text-slate-900">${addr.name || 'Saved Address'}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${(addr.formatted || []).join(', ')}</p>
+            ${addr.phoneNumber ? `<div class="mt-3 pt-2.5 border-t border-slate-200/70 text-xs text-slate-500">Contact: <strong class="text-slate-800">${addr.phoneNumber}</strong></div>` : ''}
+          </div>
+        `).join('');
+      }
+
       async function syncShopifyCustomerSession() {
         if (typeof handleShopifyCustomerCallback !== 'function') return;
         try {
@@ -6483,6 +6254,8 @@
             if (customer.phoneNumber?.phoneNumber) userProfile.phone = customer.phoneNumber.phoneNumber;
             isLoggedIn = true;
             if (typeof syncProfileUI === 'function') syncProfileUI();
+            renderShopifyCustomerOrders(customer.orders?.nodes || []);
+            renderShopifyCustomerAddresses(customer.addresses?.nodes || []);
           }
         } catch (err) {
           console.warn('Shopify Customer session sync skipped:', err.message);
