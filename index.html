@@ -4767,6 +4767,8 @@
       if (dropzone) {
         dropzone.classList.toggle('hidden', pdpDesignMode !== 'upload');
       }
+      const errEl = document.getElementById('pdp-upload-error');
+      if (errEl) errEl.classList.add('hidden');
     }
 
     function handlePdpFilePick(inp) {
@@ -4774,6 +4776,8 @@
       if (lbl && inp.files && inp.files.length > 0) {
         lbl.textContent = `Attached: ${inp.files[0].name} (Preflight Ready)`;
       }
+      const errEl = document.getElementById('pdp-upload-error');
+      if (errEl) errEl.classList.add('hidden');
     }
 
     function openProductDetailById(productId) {
