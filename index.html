@@ -2735,10 +2735,14 @@
               <span>Pay now</span>
             </button>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <button type="button" onclick="openPrivacyModal()"
-                class="text-slate-600 hover:text-slate-900 underline underline-offset-4 cursor-pointer">Privacy
-                policy</button>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-4">
+                <button type="button" onclick="openPrivacyModal()"
+                  class="text-slate-600 hover:text-slate-900 underline underline-offset-4 cursor-pointer">Privacy
+                  policy</button>
+                <button type="button" onclick="openPolicyModal('refund')"
+                  class="text-slate-600 hover:text-slate-900 underline underline-offset-4 cursor-pointer">Cancellation &amp; Refund Policy</button>
+              </div>
               <button type="button" onclick="navigateTo('category'); filterCategory('shop-all');"
                 class="font-semibold text-slate-600 hover:text-orange-600 flex items-center gap-1 cursor-pointer">
                 <span class="material-symbols-outlined text-[16px]">arrow_back</span> Return to Store
