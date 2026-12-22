@@ -109,9 +109,11 @@
     }
 
     .ink-catbar { display: block; position: relative; width: 100%; max-width: 100vw; overflow: hidden; background: #ffffff; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #e2e8f0; z-index: 40; }
-    .ink-catbar__inner { width: 100%; max-width: 1360px; margin: 0 auto; padding: 6px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; box-sizing: border-box; }
+    .ink-catbar__inner { width: 100%; max-width: 1360px; margin: 0 auto; padding-inline: 1rem; display: flex; align-items: center; gap: 18px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; box-sizing: border-box; }
+    .ink-catbar__inner::-webkit-scrollbar { height: 3px; }
+    .ink-catbar__inner::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     .ink-catbar__item { position: static; flex-shrink: 0; }
-    .ink-catbar__link { display: inline-flex; align-items: center; padding-block: 4px; font-size: 12px; font-weight: 600; color: #1e293b; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .ink-catbar__link { display: inline-flex; align-items: center; padding-block: 10px; font-size: 12.5px; font-weight: 600; color: #1e293b; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
     .ink-catbar__link--featured { color: #ea580c; font-weight: 700; }
     .ink-catbar__item:hover .ink-catbar__link,
     .ink-catbar__link:hover { color: #ea580c; border-bottom-color: #ea580c; }
@@ -857,7 +859,7 @@
 <!-- Vertical divider -->
 <div class="hidden sm:block h-4 w-px bg-slate-200 shrink-0"></div>
 <!-- Dynamically Rendered Sub-filters for currently selected Category -->
-<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs py-1 w-full sm:w-auto sm:flex-1 min-w-0 max-w-full" id="cat-subfilters"><button class="subfilter-tab active">All Items</button><button class="subfilter-tab">Visiting Cards</button><button class="subfilter-tab">Envelopes</button><button class="subfilter-tab">ID &amp; Lanyards</button><button class="subfilter-tab">Stationery</button></div>
+<div class="flex items-center gap-5 whitespace-nowrap text-xs overflow-x-auto cart-scroll py-1 w-full sm:w-auto sm:flex-1 min-w-0 max-w-full" id="cat-subfilters"><button class="subfilter-tab active">All Items</button><button class="subfilter-tab">Visiting Cards</button><button class="subfilter-tab">Envelopes</button><button class="subfilter-tab">ID &amp; Lanyards</button><button class="subfilter-tab">Stationery</button></div>
 </div>
 <!-- Right: Counter, Sort, and Grid View toggles -->
 <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full lg:w-auto lg:ml-auto">
