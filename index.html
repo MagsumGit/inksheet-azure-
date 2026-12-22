@@ -4793,6 +4793,8 @@
       document.getElementById('pdp-category-name').textContent = p.catName;
       document.getElementById('main-product-img').src = p.img;
       document.getElementById('product-detail-qty').value = "1";
+      const fileInp = document.getElementById('pdp-file-input');
+      if (fileInp) fileInp.value = '';
       const fileLbl = document.getElementById('pdp-file-label');
       if (fileLbl) fileLbl.textContent = 'Choose print file or drag & drop';
       if (typeof setPdpDesignMode === 'function') setPdpDesignMode('upload');
@@ -4930,6 +4932,18 @@
     }
 
     function addProductFromPDP() {
+      const fileInp = document.getElementById('pdp-file-input');
+      const dropzone = document.getElementById('pdp-upload-dropzone');
+      if (pdpDesignMode === 'upload' && (!fileInp || !fileInp.files || fileInp.files.length === 0)) {
+        if (dropzone) {
+          dropzone.classList.add('ring-2', 'ring-red-500');
+          dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => dropzone.classList.remove('ring-2', 'ring-red-500'), 2200);
+        }
+        alert('Please upload your artwork file first, or select "No Design Yet" to continue.');
+        return false;
+      }
+
       const title = document.getElementById('pdp-title').textContent;
       const priceText = document.getElementById('pdp-price').textContent.replace('Rs. ', '').trim();
       const price = parseFloat(priceText) || 100.00;
@@ -4938,11 +4952,18 @@
       const img = imgEl ? imgEl.src : '';
       let specLabel = 'Configured Product';
       if (activePdpProduct) {
-        const finishes = getPdpFinishes(activePdpProduct);
-        const fin = finishes[activePdpFinishIdx] || finishes[0];
-        const tier = PDP_PACK_TIERS[activePdpTierIdx] || PDP_PACK_TIERS[0];
-        specLabel = `${fin.name} · ${tier.label}`;
+        if (Array.isArray(activePdpProduct.shopifyVariants) && activePdpProduct.shopifyVariants.length > 0) {
+          const selIdx = Math.min(activePdpTierIdx, activePdpProduct.shopifyVariants.length - 1);
+          const vTitle = activePdpProduct.shopifyVariants[selIdx].title;
+          specLabel = vTitle === 'Default Title' ? getProductQtyLabel(activePdpProduct).replace('Qty: ', '') : vTitle;
+        } else {
+          specLabel = getProductQtyLabel(activePdpProduct).replace('Qty: ', '');
+        }
       }
+      const designNote = pdpDesignMode === 'upload' && fileInp?.files?.[0]
+        ? `Artwork: ${fileInp.files[0].name}`
+        : 'No design uploaded yet';
+      specLabel = `${specLabel} · ${designNote}`;
 
       const existing = cart.find(item => item.title === title && item.spec === specLabel);
       if (existing) {
@@ -4952,6 +4973,7 @@
       }
       renderCartDrawer();
       openCart();
+      return true;
     }
 
     // ==========================================
@@ -6220,7 +6242,7 @@
     }
 
     function handleBuyNowFromPDP() {
-      addProductFromPDP();
+      if (!addProductFromPDP()) return;
       closeCart();
       if (typeof window.completeOrderSimulation === 'function') {
         window.completeOrderSimulation();
