@@ -6190,6 +6190,10 @@
     }
 
     function openAuthModal(isCheckoutContext = false) {
+      if (typeof startShopifyCustomerLogin === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.customerAccount?.clientId) {
+        startShopifyCustomerLogin(userProfile?.email || '');
+        return;
+      }
       const modal = document.getElementById('auth-modal');
       const backdrop = document.getElementById('auth-backdrop');
       const checkoutBanner = document.getElementById('auth-checkout-banner');
@@ -6345,12 +6349,20 @@
     function handleBuyNowFromPDP() {
       addProductFromPDP();
       closeCart();
-      navigateTo('checkout');
+      if (typeof window.completeOrderSimulation === 'function') {
+        window.completeOrderSimulation();
+      } else {
+        navigateTo('checkout');
+      }
     }
 
     function handleCartCheckout() {
       closeCart();
-      navigateTo('checkout');
+      if (typeof window.completeOrderSimulation === 'function') {
+        window.completeOrderSimulation();
+      } else {
+        navigateTo('checkout');
+      }
     }
 
     window.addEventListener('click', (e) => {
@@ -6413,6 +6425,9 @@
           return;
         }
         if (typeof fetchShopifyStorefront === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.storefrontPublicToken) {
+          if (Object.keys(window.INKSHEET_SHOPIFY_VARIANTS).length === 0) {
+            await loadShopifyVariants();
+          }
           const lines = [];
           for (const item of cart) {
             const variantId = window.INKSHEET_SHOPIFY_VARIANTS[normTitle(item.title)];
@@ -6427,7 +6442,7 @@
           if (lines.length > 0) {
             try {
               const gstin = document.getElementById('checkout-gstin')?.value?.trim() || '';
-              const email = document.getElementById('checkout-email')?.value?.trim() || '';
+              const email = document.getElementById('checkout-email')?.value?.trim() || (typeof userProfile !== 'undefined' && isLoggedIn ? userProfile.email : '');
               const input = {
                 lines,
                 note: gstin ? `GSTIN: ${gstin}` : 'INKSHEET Azure Headless Order'
