@@ -1,0 +1,6 @@
+{
+  "name": "inksheet-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INKSHEET Azure Static Web Apps API proxy for Groq"
+}
