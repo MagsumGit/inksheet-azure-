@@ -6357,7 +6357,11 @@
         }
       } catch (_) {}
       closeCart();
-      openAuthModal(true);
+      if (typeof startShopifyCustomerLogin === 'function' && window.INKSHEET_SHOPIFY_CONFIG?.customerAccount?.clientId) {
+        startShopifyCustomerLogin();
+      } else {
+        openAuthModal(true);
+      }
       return false;
     }
 
